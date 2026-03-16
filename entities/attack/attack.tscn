@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c6j1e6fx4yotm"]
+
+[ext_resource type="Texture2D" uid="uid://7u4vvfldyopd" path="res://entities/attack/attack.png" id="1_4iepb"]
+[ext_resource type="Script" uid="uid://b4ctb8mwy1fl1" path="res://entities/attack/attack.gd" id="1_6yrqf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mxqnx"]
+radius = 8.0
+
+[node name="Attack" type="Area2D" unique_id=732182444]
+collision_layer = 4
+script = ExtResource("1_6yrqf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=292172677]
+scale = Vector2(2, 2)
+texture = ExtResource("1_4iepb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1225889577]
+shape = SubResource("CircleShape2D_mxqnx")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cr7ww2h7fc4lw"]
+
+[ext_resource type="Texture2D" uid="uid://b0q6xiwubo4es" path="res://entities/cardboard_box/cardboard_box.png" id="1_jr8ms"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mxqnx"]
+size = Vector2(20, 18)
+
+[node name="CardboadBox" type="Area2D" unique_id=150262125]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=857478065]
+scale = Vector2(2, 2)
+texture = ExtResource("1_jr8ms")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1338371366]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_mxqnx")

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://i3srbjushsef"]
+
+[ext_resource type="Texture2D" uid="uid://cteevuprc87wb" path="res://entities/meat/rat-meat.png" id="1_3hpre"]
+[ext_resource type="Script" uid="uid://cgg515ckihihx" path="res://entities/meat/meat.gd" id="1_8ts3d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3hpre"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8ts3d"]
+radius = 2.0
+
+[node name="Meat" type="RigidBody2D" unique_id=950164912 groups=["meat"]]
+collision_layer = 16
+gravity_scale = 0.7
+linear_damp_mode = 1
+linear_damp = 0.9
+script = ExtResource("1_8ts3d")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=887061175]
+scale = Vector2(2, 2)
+texture = ExtResource("1_3hpre")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1543588062]
+shape = SubResource("CircleShape2D_3hpre")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=840098196]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1827139965]
+shape = SubResource("CircleShape2D_8ts3d")

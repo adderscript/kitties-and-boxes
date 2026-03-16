@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://crjcxgcym0l8q"]
+
+[ext_resource type="Texture2D" uid="uid://crgngwke1lytd" path="res://entities/rat/rat.png" id="1_3elot"]
+[ext_resource type="Script" uid="uid://d0f10i5mjo6dv" path="res://entities/rat/rat.gd" id="1_ykyuw"]
+[ext_resource type="PackedScene" uid="uid://i3srbjushsef" path="res://entities/meat/meat.tscn" id="2_dt4dc"]
+[ext_resource type="Shader" uid="uid://c3i6tsf1jdokp" path="res://visuals/shaders/flash_red.gdshader" id="2_yvjy2"]
+[ext_resource type="PackedScene" uid="uid://bkt1w3rhxn7po" path="res://components/health_manager/health_manager.tscn" id="4_yvjy2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dt4dc"]
+shader = ExtResource("2_yvjy2")
+shader_parameter/flashAmount = 0.0
+shader_parameter/flashColor = Color(1, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1fyt"]
+atlas = ExtResource("1_3elot")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dnoia"]
+atlas = ExtResource("1_3elot")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8i451"]
+atlas = ExtResource("1_3elot")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42j65"]
+atlas = ExtResource("1_3elot")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j48fp"]
+atlas = ExtResource("1_3elot")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swqol"]
+atlas = ExtResource("1_3elot")
+region = Rect2(16, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k1jtn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1fyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dnoia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8i451")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42j65")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j48fp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swqol")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3elot"]
+size = Vector2(10, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sfh30"]
+size = Vector2(16, 6)
+
+[node name="Rat" type="CharacterBody2D" unique_id=1481700220 groups=["attack", "enemy", "player"]]
+collision_layer = 8
+script = ExtResource("1_ykyuw")
+meat_scene = ExtResource("2_dt4dc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=747329793]
+material = SubResource("ShaderMaterial_dt4dc")
+position = Vector2(0, -4)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_k1jtn")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=625981566]
+position = Vector2(3, -3)
+shape = SubResource("RectangleShape2D_3elot")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1328780274]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=205802995]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_sfh30")
+
+[node name="WanderTimer" type="Timer" parent="." unique_id=1271343184]
+
+[node name="HealthManager" parent="." unique_id=1447797026 instance=ExtResource("4_yvjy2")]
+max_health = 2.0
